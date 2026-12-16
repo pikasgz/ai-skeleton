@@ -18,6 +18,10 @@ AI Skeleton is a public collection of reusable instructions, templates, skills, 
 - Validate links, examples, and scripts affected by a change.
 - Review the final diff and summarize changes and validation limitations.
 
+## Public Repository Safety
+
+- Never publish private information, credentials, sensitive paths, internal infrastructure details, or other confidential operational information in this repository.
+
 ## Contributions
 
 - Make focused changes with clear documentation.
