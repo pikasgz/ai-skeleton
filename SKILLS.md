@@ -1,40 +1,25 @@
 # Agent Skills
 
-This document defines repository conventions for reusable agent skills.
-
-## Purpose
-
-A skill packages task-specific knowledge, repeatable procedures, and supporting resources. Keep general repository behavior and project context in `AGENTS.md`; keep task execution guidance in skills.
+Skills package task-specific knowledge and repeatable procedures. Keep repository-wide rules/context in `AGENTS.md`; put task workflows here.
 
 ## Structure
-
-Prefer one directory per skill:
-
-```text
-skills/
-  skill-name/
-    SKILL.md
-    scripts/
-    references/
-    assets/
+Prefer one focused directory per skill:
+```
+skills/<name>/
+  SKILL.md
+  scripts/       # optional
+  references/    # optional
+  assets/        # optional
 ```
 
-Only add supporting directories when the skill needs them. Keep each skill focused on one coherent capability.
-
 ## Authoring
-
-- Write skill instructions in English.
-- State the skill's purpose, when to use it, required inputs, procedure, expected outputs, and limitations.
-- Make steps deterministic and verifiable where possible.
-- Distinguish mandatory steps from recommendations.
-- Do not assume access to tools, credentials, networks, or local files unless explicitly available.
-- Never embed secrets or private user data.
-- Prefer links to shared references over duplicating long instructions.
-- Keep examples minimal and executable; clearly label placeholders.
+- Write in English; state purpose, activation criteria, inputs, procedure, outputs, dependencies, and limitations.
+- Make steps deterministic and verifiable; distinguish requirements from recommendations.
+- Assume no tools, credentials, network, or file access unless explicitly available.
+- Never include secrets or private user data.
+- Link shared references instead of duplicating them. Keep examples minimal, executable, and placeholders explicit.
 
 ## Maintenance
-
-- Update a skill when its workflow or supporting interfaces change.
-- Validate scripts and examples when practical.
-- Document required tools and external dependencies.
-- Avoid overlapping skills with conflicting procedures; consolidate or define clear boundaries.
+- Update skills when workflows or interfaces change.
+- Validate scripts/examples when practical; document external requirements.
+- Consolidate overlap or define clear boundaries; avoid conflicting procedures.
