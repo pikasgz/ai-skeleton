@@ -39,6 +39,19 @@ Adapt this file to the target repository. Add project-specific instructions with
 - This includes conventional files such as `install.sh` and `uninstall.sh`, and combined application scripts that accept action parameters, such as `rdna1-ai-studio.sh --install` and `rdna1-ai-studio.sh --uninstall`.
 - A shebang or a local filesystem permission is not sufficient. Verify the executable Git mode is `100755` before considering the change complete.
 
+## Environment Discovery and User Knowledge
+
+- Before starting technical work, ask the user for the relevant environment context when it is not already available in the conversation or a current, trusted project or environment profile.
+- Treat this context-gathering step as a required part of task planning, not an optional convenience. The user may know constraints and configuration details that would otherwise cost substantial investigation, tokens, and failed iterations to discover.
+- Ask focused questions tailored to the task. Request only information that can materially affect the design, implementation, deployment, validation, or safety of the work; do not use a generic questionnaire unrelated to the task.
+- Relevant context may include operating system and version, hardware and architecture, virtualization or containerization, development and administration tools, runtime and dependency versions, services, permissions, network and storage constraints, deployment topology, and existing integrations.
+- Treat the user's answers as authoritative context unless there is a concrete reason to identify a contradiction. Do not silently replace explicit user-provided facts with assumptions.
+- Do not begin implementation while essential environment information remains unknown. Explain what is missing and ask the user before proceeding.
+- Use information already supplied by the user or recorded in a current, trusted profile instead of asking for it again. Confirm potentially stale or changeable details when they materially affect the task.
+- After gathering the context, use tools and inspection to verify implementation-specific details that the user cannot reasonably be expected to know or that require direct technical evidence. User-provided context and technical inspection complement each other; neither automatically replaces the other.
+- Record reusable, non-sensitive environment knowledge in an appropriate project or environment profile when the user agrees and the repository's privacy rules allow it. Never store secrets, credentials, personal data, or sensitive infrastructure details in public repositories.
+- State important assumptions and distinguish user-reported environment facts, independently verified facts, and unverified assumptions.
+
 ## Engineering Workflow
 
 - Inspect the relevant implementation and understand its existing behavior before editing.
