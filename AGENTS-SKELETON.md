@@ -16,6 +16,15 @@ Adapt this file to the target repository. Add project-specific instructions with
 - Preserve existing interfaces, configuration, and compatibility unless the requested change requires otherwise.
 - Do not expose credentials, tokens, private keys, personal data, or other secrets in code, logs, documentation, commits, or tool output.
 
+## Input Validation and Normalization
+
+- Normalize user-provided inputs before validating or using them whenever multiple equivalent representations are valid, especially filesystem paths, URLs, identifiers, and configuration values.
+- Define the accepted input forms and normalize them consistently at the boundary of the system, rather than scattering ad hoc fixes throughout the implementation.
+- Validate the normalized value, and use that same normalized value for subsequent operations to avoid validation/use mismatches.
+- Preserve meaningful distinctions: normalization must not silently change the intended target, bypass security checks, or resolve symbolic links when the design explicitly forbids them.
+- Handle empty, malformed, relative, root, and boundary-case inputs explicitly; report actionable errors instead of relying on incidental behavior from downstream tools.
+- Add tests for equivalent input forms and relevant edge cases. For filesystem paths, include cases with and without a trailing slash where applicable.
+
 ## Installers and Uninstallers
 
 - Every newly created application, tool, or independently installable component must include a corresponding uninstaller.
